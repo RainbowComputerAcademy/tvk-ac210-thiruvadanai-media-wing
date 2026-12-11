@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVK AC-210 Thiruvadanai — ஊடகப் பிரிவு (Media Wing)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Tamil for clean bilingual typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp UI & social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tvkRed: '#8B0000',
+            tvkCrimson: '#B22222',
+            tvkGold: '#FFC107',
+            tvkYellow: '#FFD700',
+            tvkDark: '#1A1111'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'sans-serif'],
+            tamil: ['Noto Sans Tamil', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-tvkGold selection:text-tvkDark">
+
+  <!-- =========================================================
+       TOP LEADER LOGO & IDENTITY BAR
+       Allows direct upload & live preview of Leader / Party Logo
+       ========================================================= -->
+  <div class="bg-gradient-to-r from-tvkDark via-tvkRed to-tvkDark text-white border-b-4 border-tvkGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        
+        <!-- Leader Logo Upload & Display Slot -->
+        <div class="flex items-center gap-4">
+          <div class="relative group">
+            <!-- FOR GITHUB PAGES: Replace the src URL below with your uploaded image path, e.g., src="./leader-logo.png" -->
+            <div id="leaderLogoContainer" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border-2 border-tvkGold shadow-lg overflow-hidden flex items-center justify-center">
+              <img id="leaderLogoPreview" 
+                   src="https://placehold.co/200x200/8B0000/FFD700?text=LEADER+LOGO" 
+                   alt="TVK Leader Logo" 
+                   class="w-full h-full object-cover">
+            </div>
+            <!-- Quick Upload Trigger Badge -->
+            <label for="leaderLogoInput" 
+                   title="Upload Leader Logo"
+                   class="absolute -bottom-1 -right-1 bg-tvkGold text-tvkDark hover:bg-yellow-300 w-7 h-7 rounded-full flex items-center justify-center shadow-md cursor-pointer transition transform hover:scale-110">
+              <i class="fa-solid fa-camera text-xs"></i>
+            </label>
+            <input type="file" id="leaderLogoInput" accept="image/*" class="hidden">
+          </div>
+
+          <!-- Constituency Title (Strictly ஊடகப் பிரிவு / Media Wing) -->
+          <div class="text-center sm:text-left">
+            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-tvkGold">
+              தமிழக வெற்றிக் கழகம் • Tamilaga Vettri Kazhagam
+            </p>
+            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight">
+              TVK Thiruvadanai (AC-210) — ஊடகப் பிரிவு
+            </h1>
+            <p class="text-xs sm:text-sm text-amber-100/90 font-tamil">
+              தமிழக வெற்றிக் கழகம் — திருவாடானை சட்டமன்றத் தொகுதி (AC-210) ஊடகப் பிரிவு
+            </p>
+          </div>
+        </div>
+
+        <!-- Upload Action Button & District Badge -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="document.getElementById('leaderLogoInput').click()" 
+                  class="inline-flex items-center gap-2 bg-tvkGold hover:bg-yellow-300 text-tvkDark font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+            <i class="fa-solid fa-upload"></i>
+            <span>Upload Leader Logo</span>
+          </button>
+          <span class="hidden md:inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-xs font-medium px-3 py-2 rounded-xl">
+            <i class="fa-solid fa-location-dot text-tvkGold"></i>
+            Ramanathapuram Dist.
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY RESPONSIVE NAVIGATION HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand / Wing Badge -->
+        <a href="#home" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-tvkRed text-tvkGold flex items-center justify-center font-extrabold text-sm shadow-sm">
+            210
+          </span>
+          <div>
+            <span class="block font-extrabold text-slate-900 text-sm sm:text-base leading-none">
+              TVK AC-210 ஊடகப் பிரிவு
+            </span>
+            <span class="block text-[11px] font-medium text-tvkRed mt-0.5">
+              Media Wing Official Portal
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <a href="#home" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-tvkRed hover:bg-red-50 transition">Home</a>
+          <a href="#media-responsibilities" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-tvkRed hover:bg-red-50 transition">ஊடகப் பணிகள்</a>
+          <a href="#media-team" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-tvkRed hover:bg-red-50 transition">ஊடகப் பிரிவு அணி</a>
+          <a href="#assets" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-tvkRed hover:bg-red-50 transition">Media Kit</a>
+          <a href="#contact" class="ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-tvkRed text-white hover:bg-tvkCrimson shadow-sm transition">Contact</a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="md:hidden">
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-red-50 hover:text-tvkRed">Home</a>
+      <a href="#media-responsibilities" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-red-50 hover:text-tvkRed">ஊடகப் பணிகள் (Media Wing)</a>
+      <a href="#media-team" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-red-50 hover:text-tvkRed">ஊடகப் பிரிவு அணி (Team)</a>
+      <a href="#assets" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:text-tvkRed hover:bg-red-50">Media Kit & Assets</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-bold bg-tvkRed text-white text-center mt-2">Contact Media Wing</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION (STRICTLY ஊடகப் பிரிவு / MEDIA WING)
+       ========================================================= -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-tvkRed via-red-900 to-tvkDark text-white py-14 sm:py-20">
+    <!-- Decorative subtle pattern overlay -->
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#FFD700_1px,transparent_1px)] [background-size:20px_20px]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-tvkGold/40 text-tvkGold px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-5">
+            <span class="w-2 h-2 rounded-full bg-tvkGold animate-pulse"></span>
+            AC-210 திருவாடானை • இராமநாதபுரம் மாவட்டம்
+          </div>
+          
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4 font-tamil">
+            திருவாடானை தொகுதி <span class="text-tvkGold">ஊடகப் பிரிவு</span>
+          </h2>
+          
+          <p class="text-base sm:text-lg text-amber-100/95 font-tamil leading-relaxed mb-3">
+            திருவாடானை சட்டமன்றத் தொகுதி மக்களின் குரலாகவும், தமிழக வெற்றிக் கழகத்தின் கொள்கைகள் மற்றும் மக்கள் நலப் பணிகளை மக்களிடம் கொண்டு சேர்க்கும் அதிகாரப்பூர்வ ஊடகப் பிரிவு.
+          </p>
+          
+          <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto lg:mx-0 mb-8">
+            Official Media Wing (ஊடகப் பிரிவு) portal for TVK Thiruvadanai Assembly Constituency (AC-210) — Press Releases, Social Media Campaigns, and Field Media Coverage.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#media-team" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-tvkGold hover:bg-yellow-300 text-tvkDark font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition">
+              <i class="fa-solid fa-users"></i>
+              <span>ஊடகப் பிரிவு நிர்வாகிகள்</span>
+            </a>
+            <a href="#media-responsibilities" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl transition">
+              <i class="fa-solid fa-newspaper"></i>
+              <span>ஊடகப் பணிகள் & அறிவிப்புகள்</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Featured Leader Logo Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-tvkGold/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full bg-white p-1.5 border-4 border-tvkGold shadow-xl overflow-hidden mb-5">
+              <!-- FOR GITHUB PAGES: Replace src below with ./leader-logo.png once uploaded to repo -->
+              <img id="heroLeaderLogoPreview" 
+                   src="https://placehold.co/300x300/8B0000/FFD700?text=LEADER+LOGO" 
+                   alt="Leader Emblem" 
+                   class="w-full h-full object-cover rounded-full">
+            </div>
+            <h3 class="text-xl font-extrabold text-white font-tamil">TVK ஊடகப் பிரிவு</h3>
+            <p class="text-sm font-semibold text-tvkGold mt-1">AC-210 Thiruvadanai Media Wing</p>
+            <p class="text-xs text-slate-200 mt-3 leading-relaxed">
+              Click <strong>"Upload Leader Logo"</strong> in the top bar anytime to preview your leader emblem across the page.
+            </p>
+            <button onclick="document.getElementById('leaderLogoInput').click()" 
+                    class="mt-4 w-full py-2.5 px-4 rounded-xl bg-tvkDark/70 hover:bg-tvkDark text-tvkGold border border-tvkGold/40 text-xs font-bold transition">
+              <i class="fa-solid fa-image mr-1.5"></i> Change Leader Logo
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MEDIA WING CORE RESPONSIBILITIES & UPDATES SECTION
+       ========================================================= -->
+  <section id="media-responsibilities" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-tvkRed bg-red-100 px-3 py-1 rounded-full">
+          ஊடகப் பிரிவு பணிகள் • Media Wing Desk
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 font-tamil">
+          செய்திகள், சமூக வலைதளம் & களப் பணிகள்
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">
+          Core communication, press coordination, and media outreach across AC-210 Thiruvadanai.
+        </p>
+      </div>
+      <span class="text-xs font-semibold text-slate-500">
+        <i class="fa-solid fa-tower-broadcast text-tvkRed mr-1"></i> AC-210 ஊடகப் பிரிவு
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1: Press Releases -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-4">
+            <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">செய்திக் குறிப்புகள்</span>
+            <span class="text-slate-400">Press Releases</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-tamil">
+            அதிகாரப்பூர்வ செய்தி அறிக்கைகள் & ஊடகத் தொடர்பு
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            தொகுதி அளவிலான கழக அறிவிப்புகள், மக்கள் நலத் திட்டங்கள் மற்றும் பத்திரிகை செய்திகளை ஒருங்கிணைத்து வெளியிடுதல்.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-tvkRed">
+          <span>AC-210 Press Desk</span>
+          <i class="fa-solid fa-newspaper"></i>
+        </div>
+      </article>
+
+      <!-- Card 2: Social Media & Posters -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-4">
+            <span class="bg-red-100 text-tvkRed px-3 py-1 rounded-full font-tamil">சமூக வலைதளம் & சுவரொட்டிகள்</span>
+            <span class="text-slate-400">Social Media</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-tamil">
+            டிஜிட்டல் பிரச்சாரம் & சுவரொட்டி வடிவமைப்பு
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            திருவாடானை, ஆர்.எஸ்.மங்கலம் மற்றும் தொண்டி ஒன்றியங்களில் கழகத்தின் கொள்கைகளை சமூக வலைதளங்கள் வாயிலாக மக்களிடம் கொண்டு சேர்த்தல்.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-tvkRed">
+          <span>Verified Media Channels</span>
+          <i class="fa-solid fa-share-nodes"></i>
+        </div>
+      </article>
+
+      <!-- Card 3: Video & Field Coverage -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-4">
+            <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-tamil">காணொளி & களப் பணிகள்</span>
+            <span class="text-slate-400">Field Coverage</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-tamil">
+            கள நிகழ்வுகள், புகைப்படம் & காணொளிப் பதிவு
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            தொகுதியில் நடைபெறும் பொதுக்கூட்டங்கள், நலத்திட்ட உதவிகள் மற்றும் மக்கள் சந்திப்பு நிகழ்வுகளை ஆவணப்படுத்தி வெளியிடுதல்.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-tvkRed">
+          <span>AC-210 Media Coverage</span>
+          <i class="fa-solid fa-video"></i>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ஊடகப் பிரிவு (MEDIA WING) TEAM SECTION
+       ========================================================= -->
+  <section id="media-team" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-tvkDark bg-tvkGold px-3 py-1 rounded-full font-tamil">
+            ஊடகப் பிரிவு நிர்வாகிகள் (10 Office Bearers)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 font-tamil">
+            திருவாடானை தொகுதி ஊடகப் பிரிவு அணி (AC-210)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            Official Media Wing Office Bearers — அமைப்பாளர் & இணை அமைப்பாளர்கள்
+          </p>
+        </div>
+
+        <!-- Search Box for Quick Lookup -->
+        <div class="w-full md:w-72 relative">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+          <input type="text" id="teamSearchInput" 
+                 placeholder="பெயர், ஒன்றியம் அல்லது எண் தேடுக..." 
+                 class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-tamil focus:outline-none focus:border-tvkRed focus:ring-2 focus:ring-tvkRed/20">
+        </div>
+      </div>
+
+      <!-- Union / Place Filter Buttons -->
+      <div class="flex flex-wrap items-center gap-2 mb-8" id="unionFilterBar">
+        <button type="button" data-filter="ALL" class="filter-pill active bg-tvkRed text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
+          அனைத்தும் (All 10)
+        </button>
+        <button type="button" data-filter="R.S.M" class="filter-pill bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+          R.S.M (4)
+        </button>
+        <button type="button" data-filter="TVD" class="filter-pill bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+          TVD (2)
+        </button>
+        <button type="button" data-filter="RMD" class="filter-pill bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+          RMD (2)
+        </button>
+        <button type="button" data-filter="MND" class="filter-pill bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+          MND (2)
+        </button>
+      </div>
+
+      <!-- Featured Organizer (அமைப்பாளர்) Highlight Card -->
+      <div id="organizerContainer" class="mb-8">
+        <div class="team-card bg-gradient-to-br from-tvkDark via-tvkRed to-red-950 text-white rounded-3xl border-2 border-tvkGold p-6 sm:p-8 shadow-xl relative overflow-hidden"
+             data-union="R.S.M"
+             data-search="அமைப்பாளர் A.M. ஆயூப்கான் A.M. Ayyubkhan 9442857300 7639674500 R.S.M பேரூர்">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-tvkGold text-tvkDark flex flex-col items-center justify-center font-extrabold border-4 border-white/20 shadow-lg shrink-0">
+                <i class="fa-solid fa-crown text-2xl mb-1"></i>
+                <span class="text-[10px] uppercase tracking-wider">Lead</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                  <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-tvkGold text-tvkDark px-3 py-1 rounded-full font-tamil">
+                    அமைப்பாளர் (Organizer)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 text-amber-100 px-3 py-1 rounded-full font-tamil">
+                    <i class="fa-solid fa-location-dot text-tvkGold"></i> R.S.M பேரூர்
+                  </span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-tamil">
+                  A.M. ஆயூப்கான்
+                </h3>
+                <p class="text-sm font-semibold text-amber-200 mt-0.5">
+                  A.M. Ayyubkhan • தொகுதி ஊடகப் பிரிவு அமைப்பாளர் (AC-210)
+                </p>
+              </div>
+            </div>
+
+            <!-- Dual Phone & WhatsApp Actions -->
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center gap-3 shrink-0">
+              <div class="flex flex-wrap justify-center gap-2">
+                <a href="tel:+919442857300" 
+                   class="inline-flex items-center gap-2 bg-tvkGold hover:bg-yellow-300 text-tvkDark font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">
+                  <i class="fa-solid fa-phone"></i>
+                  <span>9442857300</span>
+                </a>
+                <a href="tel:+917639674500" 
+                   class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                  <i class="fa-solid fa-phone"></i>
+                  <span>7639674500</span>
+                </a>
+              </div>
+              <a href="https://wa.me/919442857300" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Joint Organizers (இணை அமைப்பாளர்கள்) Section Heading -->
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 font-tamil flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-tvkRed"></span>
+          <span>இணை அமைப்பாளர்கள் (Joint Organizers)</span>
+        </h3>
+        <span id="visibleCountBadge" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+          Showing 10 of 10
+        </span>
+      </div>
+
+      <!-- 9 Joint Organizers Cards Grid -->
+      <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 2. H.ரியாஸ்தீன் ராஜா -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="R.S.M"
+             data-search="இணை அமைப்பாளர் H.ரியாஸ்தீன் ராஜா H. Riyasdeen Raja 9043446626 R.S.M பேரூர்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkRed text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                02
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> R.S.M பேரூர்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">H.ரியாஸ்தீன் ராஜா</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">H. Riyasdeen Raja • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+919043446626" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>9043446626</span>
+            </a>
+            <a href="https://wa.me/919043446626" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp H. Riyasdeen Raja"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. V.முனியாண்டி -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="R.S.M"
+             data-search="இணை அமைப்பாளர் V.முனியாண்டி V. Muniyandi 8778417789 R.S.M வடக்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkDark text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                03
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> R.S.M வடக்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">V.முனியாண்டி</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">V. Muniyandi • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+918778417789" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>8778417789</span>
+            </a>
+            <a href="https://wa.me/918778417789" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp V. Muniyandi"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. N. விக்னேஷ் -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="R.S.M"
+             data-search="இணை அமைப்பாளர் N. விக்னேஷ் N. Vignesh 9698946294 R.S.M தெற்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkRed text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                04
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> R.S.M தெற்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">N. விக்னேஷ்</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">N. Vignesh • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+919698946294" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>9698946294</span>
+            </a>
+            <a href="https://wa.me/919698946294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp N. Vignesh"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. L.கார்த்திக் பாலா -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="TVD"
+             data-search="இணை அமைப்பாளர் L.கார்த்திக் பாலா L. Karthik Bala 7010562211 TVD மத்திய ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkDark text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                05
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> TVD மத்திய ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">L.கார்த்திக் பாலா</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">L. Karthik Bala • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+917010562211" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>7010562211</span>
+            </a>
+            <a href="https://wa.me/917010562211" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp L. Karthik Bala"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. S.ஜெய்கணேஷ் -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="TVD"
+             data-search="இணை அமைப்பாளர் S.ஜெய்கணேஷ் S. Jaiganesh 8428056201 TVD தெற்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkRed text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                06
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> TVD தெற்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">S.ஜெய்கணேஷ்</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">S. Jaiganesh • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+918428056201" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>8428056201</span>
+            </a>
+            <a href="https://wa.me/918428056201" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp S. Jaiganesh"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 7. T.அருண் பாண்டி -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="RMD"
+             data-search="இணை அமைப்பாளர் T.அருண் பாண்டி T. Arun Pandi 8344557378 RMD வடக்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkDark text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                07
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> RMD வடக்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">T.அருண் பாண்டி</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">T. Arun Pandi • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+918344557378" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>8344557378</span>
+            </a>
+            <a href="https://wa.me/918344557378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp T. Arun Pandi"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 8. S.வீரமணிகண்டன் -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="RMD"
+             data-search="இணை அமைப்பாளர் S.வீரமணிகண்டன் S. Veeramanikandan 9564783205 RMD தெற்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkRed text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                08
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> RMD தெற்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">S.வீரமணிகண்டன்</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">S. Veeramanikandan • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:+919564783205" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>9564783205</span>
+            </a>
+            <a href="https://wa.me/919564783205" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp S. Veeramanikandan"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 9. M.முகமது ஜாசிக் -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="MND"
+             data-search="இணை அமைப்பாளர் M.முகமது ஜாசிக் M.முகமது ஜாசித் M. Mohamed Jasik 770883662 MND வடக்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkDark text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                09
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> MND வடக்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">M.முகமது ஜாசிக்</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">M. Mohamed Jasik • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:770883662" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>770883662</span>
+            </a>
+            <a href="https://wa.me/91770883662" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp M. Mohamed Jasik"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 10. S.விஷ்வா ராகுல் -->
+        <div class="team-card bg-slate-50 rounded-2xl border border-slate-200 p-6 hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+             data-union="MND"
+             data-search="இணை அமைப்பாளர் S.விஷ்வா ராகுல் S. Vishwa Rahul 824886876 MND மேற்கு ஒன்றியம்">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-tvkRed text-tvkGold flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">
+                10
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+                <i class="fa-solid fa-location-dot text-tvkRed"></i> MND மேற்கு ஒன்றியம்
+              </span>
+            </div>
+            <span class="inline-block text-xs font-bold bg-red-100 text-tvkRed px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+              இணை அமைப்பாளர்
+            </span>
+            <h4 class="text-xl font-extrabold text-slate-900 font-tamil">S.விஷ்வா ராகுல்</h4>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">S. Vishwa Rahul • Joint Organizer</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+            <a href="tel:824886876" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i>
+              <span>824886876</span>
+            </a>
+            <a href="https://wa.me/91824886876" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp S. Vishwa Rahul"
+               class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyTeamState" class="hidden text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300 mt-4">
+        <i class="fa-solid fa-user-slash text-3xl text-slate-400 mb-2"></i>
+        <p class="text-sm font-bold text-slate-700 font-tamil">தேடிய விவரங்களுக்குப் பொருத்தமான நிர்வாகிகள் இல்லை.</p>
+        <button type="button" id="resetFiltersBtn" class="mt-3 text-xs font-bold text-tvkRed underline">
+          அனைத்து நிர்வாகிகளையும் காட்டு (Show All)
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MEDIA KIT & REPOSITORY RESOURCES SECTION
+       ========================================================= -->
+  <section id="assets" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-r from-tvkDark to-tvkRed rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="text-center lg:text-left max-w-2xl">
+        <span class="inline-block bg-tvkGold text-tvkDark text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
+          GitHub Repository Hub
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">
+          tvk-ac210-thiruvadanai-media-wing
+        </h2>
+        <p class="text-sm sm:text-base text-amber-100/90 mt-2 font-tamil">
+          திருவாடானை சட்டமன்றத் தொகுதி (AC-210) ஊடகப் பிரிவின் அதிகாரப்பூர்வ சுவரொட்டி மாதிரிகள், செய்தி அறிக்கைகள் மற்றும் ஊடக வழிகாட்டுதல்கள்.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#contact" class="px-5 py-3 rounded-2xl bg-tvkGold hover:bg-yellow-300 text-tvkDark font-extrabold text-sm shadow transition">
+          <i class="fa-solid fa-folder-open mr-2"></i>Contact Media Wing
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PROPER RESPONSIVE FOOTER WITH CONTACT DETAILS
+       ========================================================= -->
+  <footer id="contact" class="bg-tvkDark text-slate-300 border-t-4 border-tvkGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        
+        <!-- Column 1: Constituency Identity (Strictly ஊடகப் பிரிவு) -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tvkRed text-tvkGold flex items-center justify-center font-extrabold text-xs">
+              TVK
+            </span>
+            <h3 class="text-white font-extrabold text-base font-tamil">
+              AC-210 திருவாடானை ஊடகப் பிரிவு
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-tamil">
+            தமிழக வெற்றிக் கழகம் — திருவாடானை சட்டமன்றத் தொகுதி (AC-210) ஊடகப் பிரிவு, இராமநாதபுரம் மாவட்டம்.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Navigation -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-tvkGold transition">Home</a></li>
+            <li><a href="#media-responsibilities" class="hover:text-tvkGold transition">ஊடகப் பணிகள் (Media Wing)</a></li>
+            <li><a href="#media-team" class="hover:text-tvkGold transition">ஊடகப் பிரிவு நிர்வாகிகள் (Team)</a></li>
+            <li><a href="#assets" class="hover:text-tvkGold transition">Media Kit & Assets</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Requested Contact Block (H.Riyasdeen Raja) -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Contact & Suggestions</h4>
+          <div class="bg-white/5 border border-tvkGold/30 rounded-2xl p-4">
+            <p class="text-xs text-slate-300 mb-2">
+              For any changes / suggestions, please contact:
+            </p>
+            <p class="text-base font-extrabold text-tvkGold">
+              H.Riyasdeen Raja
+            </p>
+            <div class="mt-2.5 flex flex-wrap items-center gap-2.5">
+              <a href="tel:+919043446626" 
+                 class="inline-flex items-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                <i class="fa-solid fa-phone"></i>
+                <span>9043446626</span>
+              </a>
+              <a href="https://wa.me/919043446626" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
+        <p class="font-tamil">
+          &copy; <span id="currentYear"></span> TVK Thiruvadanai Assembly Constituency (AC-210) — ஊடகப் பிரிவு. All rights reserved.
+        </p>
+        <p class="text-slate-300">
+          For any changes / suggestions, please contact: <strong class="text-tvkGold">H.Riyasdeen Raja</strong> (<a href="tel:+919043446626" class="underline hover:text-tvkGold">9043446626</a>)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: MOBILE MENU, LOGO UPLOAD & TEAM FILTERING
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set dynamic year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // 1. Mobile Hamburger Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+      });
+
+      // Close mobile menu when a link is tapped
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
+        });
+      });
+
+      // 2. Leader Logo Upload & Instant Preview (with localStorage persistence)
+      const leaderLogoInput = document.getElementById('leaderLogoInput');
+      const leaderLogoPreview = document.getElementById('leaderLogoPreview');
+      const heroLeaderLogoPreview = document.getElementById('heroLeaderLogoPreview');
+
+      const savedLogo = localStorage.getItem('tvk_ac210_leader_logo');
+      if (savedLogo) {
+        leaderLogoPreview.src = savedLogo;
+        heroLeaderLogoPreview.src = savedLogo;
+      }
+
+      leaderLogoInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const imageDataUrl = e.target.result;
+          leaderLogoPreview.src = imageDataUrl;
+          heroLeaderLogoPreview.src = imageDataUrl;
+          try {
+            localStorage.setItem('tvk_ac210_leader_logo', imageDataUrl);
+          } catch (err) {
+            console.warn('Image too large for localStorage, displayed for current session.');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 3. Union Filter & Search Logic for Media Wing Directory
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const searchInput = document.getElementById('teamSearchInput');
+      const teamCards = document.querySelectorAll('.team-card');
+      const visibleCountBadge = document.getElementById('visibleCountBadge');
+      const emptyTeamState = document.getElementById('emptyTeamState');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+      let activeUnion = 'ALL';
+
+      function filterDirectory() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        teamCards.forEach(card => {
+          const cardUnion = card.getAttribute('data-union');
+          const searchText = (card.getAttribute('data-search') || '').toLowerCase();
+
+          const matchesUnion = activeUnion === 'ALL' || cardUnion === activeUnion;
+          const matchesQuery = !query || searchText.includes(query);
+
+          if (matchesUnion && matchesQuery) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        visibleCountBadge.textContent = `Showing ${visibleCount} of ${teamCards.length}`;
+        if (visibleCount === 0) {
+          emptyTeamState.classList.remove('hidden');
+        } else {
+          emptyTeamState.classList.add('hidden');
+        }
+      }
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeUnion = pill.getAttribute('data-filter');
+
+          filterPills.forEach(btn => {
+            btn.classList.remove('bg-tvkRed', 'text-white', 'shadow-sm');
+            btn.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          pill.classList.remove('bg-slate-100', 'text-slate-700');
+          pill.classList.add('bg-tvkRed', 'text-white', 'shadow-sm');
+
+          filterDirectory();
+        });
+      });
+
+      searchInput.addEventListener('input', filterDirectory);
+
+      resetFiltersBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeUnion = 'ALL';
+        filterPills[0].click();
+      });
+    });
+  </script>
+</body>
+</html>
