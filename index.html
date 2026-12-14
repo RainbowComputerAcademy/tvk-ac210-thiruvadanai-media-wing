@@ -41,23 +41,37 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         
-        <!-- Party & Constituency Identity -->
-        <div class="text-center lg:text-left">
-          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
-            <span class="bg-tvkGold text-tvkDark text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full tracking-wide font-tamil shadow-sm">
-              தமிழக வெற்றிக் கழகம்
-            </span>
-            <span class="bg-white/15 border border-white/25 text-amber-100 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full">
-              Tamilaga Vettri Kazhagam
-            </span>
+        <!-- Top-Left Leader Logo + Party & Constituency Identity -->
+        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 border-2 border-tvkGold p-1.5 shadow-lg flex items-center justify-center shrink-0 overflow-hidden">
+            <img id="leaderLogoImg"
+                 src="https://raw.githubusercontent.com/RainbowComputerAcademy/tvk-ac210-thiruvadanai-media-wing/main/leader-logo.png"
+                 alt="TVK Leader Logo"
+                 class="w-full h-full object-contain rounded-xl"
+                 onerror="if (!this.dataset.triedMaster) { this.dataset.triedMaster = '1'; this.src = 'https://raw.githubusercontent.com/RainbowComputerAcademy/tvk-ac210-thiruvadanai-media-wing/master/leader-logo.png'; } else { this.classList.add('hidden'); document.getElementById('leaderLogoFallback').classList.remove('hidden'); }">
+            <div id="leaderLogoFallback" class="hidden w-full h-full flex flex-col items-center justify-center text-tvkRed font-extrabold">
+              <i class="fa-solid fa-star text-2xl text-tvkAmber"></i>
+              <span class="text-[10px] mt-1 font-tamil">TVK</span>
+            </div>
           </div>
 
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug font-tamil text-white">
-            திருவாடானை சட்டமன்றத் தொகுதி (AC-210) — <span class="text-tvkGold">ஊடகப் பிரிவு</span>
-          </h1>
-          <p class="text-sm sm:text-base md:text-lg font-semibold text-amber-100/95 mt-1.5">
-            Thiruvadanai Assembly Constituency (AC-210) — Media Wing
-          </p>
+          <div>
+            <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-3">
+              <span class="bg-tvkGold text-tvkDark text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full tracking-wide font-tamil shadow-sm">
+                தமிழக வெற்றிக் கழகம்
+              </span>
+              <span class="bg-white/15 border border-white/25 text-amber-100 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full">
+                Tamilaga Vettri Kazhagam
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug font-tamil text-white">
+              திருவாடானை சட்டமன்றத் தொகுதி (AC-210) — <span class="text-tvkGold">ஊடகப் பிரிவு</span>
+            </h1>
+            <p class="text-sm sm:text-base md:text-lg font-semibold text-amber-100/95 mt-1.5">
+              Thiruvadanai Assembly Constituency (AC-210) — Media Wing
+            </p>
+          </div>
         </div>
 
         <!-- District & Quick Navigation -->
@@ -89,7 +103,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div>
         <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-tvkRed bg-red-100 px-3 py-1 rounded-full font-tamil">
-          அதிகாரப்பூர்வ நிர்வாகிகள் பட்டியல் (10 Office Bearers)
+          அதிகாரப்பூர்வ நிர்வாகிகள் பட்டியல் (11 Office Bearers)
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2.5 font-tamil">
           ஊடகப் பிரிவு பொறுப்பாளர்கள் (AC-210)
@@ -113,13 +127,13 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
       <div class="flex flex-wrap items-center gap-2" id="unionFilterBar">
         <button type="button" data-filter="ALL" class="filter-pill bg-tvkRed text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
-          All (10)
+          All (11)
         </button>
         <button type="button" data-filter="R.S.M" class="filter-pill bg-white border border-slate-200 hover:border-tvkRed/40 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
           R.S.M (4)
         </button>
         <button type="button" data-filter="TVD" class="filter-pill bg-white border border-slate-200 hover:border-tvkRed/40 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
-          TVD (2)
+          TVD (3)
         </button>
         <button type="button" data-filter="RMD" class="filter-pill bg-white border border-slate-200 hover:border-tvkRed/40 hover:bg-red-50 text-slate-700 hover:text-tvkRed text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
           RMD (2)
@@ -130,7 +144,7 @@
       </div>
 
       <span id="visibleCountBadge" class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">
-        Showing 10 of 10
+        Showing 11 of 11
       </span>
     </div>
 
@@ -193,7 +207,7 @@
     </div>
 
     <!-- =========================================================
-         9 JOINT ORGANIZERS (இணை அமைப்பாளர்கள்) GRID
+         10 JOINT ORGANIZERS (இணை அமைப்பாளர்கள்) GRID
          ========================================================= -->
     <div id="jointOrganizersHeading" class="flex items-center gap-2.5 mb-5">
       <span class="w-2.5 h-2.5 rounded-full bg-tvkRed"></span>
@@ -359,14 +373,45 @@
         </div>
       </article>
 
-      <!-- 6. T.அருண் பாண்டி -->
+      <!-- 6. ஜான் பிரிட்டோ .S -->
+      <article class="team-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
+               data-union="TVD"
+               data-search="இணை அமைப்பாளர் ஜான் பிரிட்டோ .S ஜான் பிரிட்டோ John Britto S 8925581308 TVD வடக்கு ஒன்றியம்">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-tvkDark text-tvkGold flex items-center justify-center text-sm font-extrabold">
+              07
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
+              <i class="fa-solid fa-location-dot text-tvkRed"></i> TVD வடக்கு ஒன்றியம்
+            </span>
+          </div>
+          <span class="inline-block text-xs font-bold bg-red-50 text-tvkRed border border-red-100 px-2.5 py-0.5 rounded-full mb-2 font-tamil">
+            இணை அமைப்பாளர்
+          </span>
+          <h4 class="text-xl font-extrabold text-slate-900 font-tamil">ஜான் பிரிட்டோ .S</h4>
+          <p class="text-xs font-semibold text-slate-500 mt-0.5">John Britto S • Joint Organizer</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
+          <a href="tel:8925581308" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+            <i class="fa-solid fa-phone"></i>
+            <span>8925581308</span>
+          </a>
+          <a href="https://wa.me/918925581308" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp John Britto S"
+             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 7. T.அருண் பாண்டி -->
       <article class="team-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
                data-union="RMD"
                data-search="இணை அமைப்பாளர் T.அருண் பாண்டி T. Arun Pandi 8344557378 RMD வடக்கு ஒன்றியம்">
         <div>
           <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="w-10 h-10 rounded-xl bg-tvkDark text-tvkGold flex items-center justify-center text-sm font-extrabold">
-              07
+            <span class="w-10 h-10 rounded-xl bg-tvkRed text-tvkGold flex items-center justify-center text-sm font-extrabold">
+              08
             </span>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
               <i class="fa-solid fa-location-dot text-tvkRed"></i> RMD வடக்கு ஒன்றியம்
@@ -390,14 +435,14 @@
         </div>
       </article>
 
-      <!-- 7. S.வீரமணிகண்டன் -->
+      <!-- 8. S.வீரமணிகண்டன் -->
       <article class="team-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
                data-union="RMD"
                data-search="இணை அமைப்பாளர் S.வீரமணிகண்டன் S. Veeramanikandan 9564783205 RMD தெற்கு ஒன்றியம்">
         <div>
           <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="w-10 h-10 rounded-xl bg-tvkRed text-tvkGold flex items-center justify-center text-sm font-extrabold">
-              08
+            <span class="w-10 h-10 rounded-xl bg-tvkDark text-tvkGold flex items-center justify-center text-sm font-extrabold">
+              09
             </span>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
               <i class="fa-solid fa-location-dot text-tvkRed"></i> RMD தெற்கு ஒன்றியம்
@@ -421,14 +466,14 @@
         </div>
       </article>
 
-      <!-- 8. M.முகமது ஜாசிக் -->
+      <!-- 9. M.முகமது ஜாசிக் -->
       <article class="team-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
                data-union="MND"
                data-search="இணை அமைப்பாளர் M.முகமது ஜாசிக் M. Mohamed Jasik 770883662 MND வடக்கு ஒன்றியம்">
         <div>
           <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="w-10 h-10 rounded-xl bg-tvkDark text-tvkGold flex items-center justify-center text-sm font-extrabold">
-              09
+            <span class="w-10 h-10 rounded-xl bg-tvkRed text-tvkGold flex items-center justify-center text-sm font-extrabold">
+              10
             </span>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
               <i class="fa-solid fa-location-dot text-tvkRed"></i> MND வடக்கு ஒன்றியம்
@@ -452,14 +497,14 @@
         </div>
       </article>
 
-      <!-- 9. S.விஷ்வா ராகுல் -->
+      <!-- 10. S.விஷ்வா ராகுல் -->
       <article class="team-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-tvkRed/50 hover:shadow-md transition flex flex-col justify-between"
                data-union="MND"
                data-search="இணை அமைப்பாளர் S.விஷ்வா ராகுல் S. Vishwa Rahul 824886876 MND மேற்கு ஒன்றியம்">
         <div>
           <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="w-10 h-10 rounded-xl bg-tvkRed text-tvkGold flex items-center justify-center text-sm font-extrabold">
-              10
+            <span class="w-10 h-10 rounded-xl bg-tvkDark text-tvkGold flex items-center justify-center text-sm font-extrabold">
+              11
             </span>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-tamil">
               <i class="fa-solid fa-location-dot text-tvkRed"></i> MND மேற்கு ஒன்றியம்
@@ -608,7 +653,7 @@
           organizerSection.classList.remove('hidden');
         }
 
-        // Hide Joint Organizers subheading if all 9 joint cards are hidden
+        // Hide Joint Organizers subheading if all joint cards are hidden
         const visibleJointCards = document.querySelectorAll('#teamGrid .team-card:not(.hidden)');
         if (visibleJointCards.length === 0) {
           jointOrganizersHeading.classList.add('hidden');
