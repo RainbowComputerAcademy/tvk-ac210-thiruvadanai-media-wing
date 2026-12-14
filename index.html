@@ -31,6 +31,160 @@
       }
     }
   </script>
+  <style>
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      /* Compact Header for Print */
+      header {
+        background: #9B0000 !important;
+        color: #ffffff !important;
+        border-bottom: 3px solid #FACC15 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 10px !important;
+        border-radius: 10px !important;
+        break-inside: avoid;
+      }
+
+      header > div {
+        padding: 12px 16px !important;
+      }
+
+      #leaderLogoImg {
+        max-height: 54px !important;
+        width: auto !important;
+      }
+
+      header h1 {
+        font-size: 18px !important;
+        line-height: 1.25 !important;
+      }
+
+      header p {
+        font-size: 11px !important;
+        margin-top: 2px !important;
+      }
+
+      /* Main Container Compactness */
+      main#media-team {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      /* Featured Organizer Card Compact */
+      #organizerSection {
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+
+      #organizerSection .team-card {
+        padding: 12px 16px !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        border-width: 1.5px !important;
+      }
+
+      #organizerSection h3 {
+        font-size: 16px !important;
+      }
+
+      /* Subheading Compact */
+      #jointOrganizersHeading {
+        margin-bottom: 8px !important;
+        break-after: avoid;
+      }
+
+      #jointOrganizersHeading h3 {
+        font-size: 13px !important;
+      }
+
+      /* 2-Column Clean Print Grid for Joint Organizers */
+      #teamGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      #teamGrid .team-card {
+        padding: 9px 11px !important;
+        border-radius: 10px !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #teamGrid h4 {
+        font-size: 13px !important;
+      }
+
+      #teamGrid .mt-5 {
+        margin-top: 8px !important;
+        padding-top: 6px !important;
+      }
+
+      /* Hide Copy & WhatsApp icons in print, keep phone numbers clean */
+      .print-hide-action {
+        display: none !important;
+      }
+
+      .print-phone-link {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 2px 8px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+        flex: none !important;
+      }
+
+      #organizerSection .print-phone-link {
+        background: #FACC15 !important;
+        color: #180909 !important;
+        border: none !important;
+        padding: 3px 9px !important;
+        font-size: 11px !important;
+      }
+
+      /* Footer Compact */
+      footer#contact {
+        margin-top: 10px !important;
+        border-radius: 10px !important;
+        break-inside: avoid;
+      }
+
+      footer#contact > div {
+        padding: 10px 14px !important;
+      }
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-tvkGold selection:text-tvkDark flex flex-col min-h-screen">
 
@@ -80,13 +234,13 @@
             <i class="fa-solid fa-location-dot"></i>
             <span>Ramanathapuram District • இராமநாதபுரம் மாவட்டம்</span>
           </div>
-          <div class="flex items-center gap-2">
-            <a href="#media-team" class="px-4 py-2 rounded-xl bg-tvkGold hover:bg-yellow-300 text-tvkDark text-xs sm:text-sm font-extrabold transition shadow">
-              <i class="fa-solid fa-users mr-1.5"></i>நிர்வாகிகள் பட்டியல்
+          <div class="flex flex-wrap items-center justify-center gap-2 no-print">
+            <a href="media-wing-detail-info.html" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold transition font-tamil">
+              <i class="fa-solid fa-sitemap mr-1.5 text-tvkGold"></i>ஒன்றியம் / பேரூர் விவரம்
             </a>
-            <a href="#contact" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold transition">
-              <i class="fa-solid fa-phone mr-1.5"></i>Contact
-            </a>
+            <button type="button" onclick="printDirectory()" class="px-4 py-2 rounded-xl bg-tvkGold hover:bg-yellow-300 text-tvkDark text-xs sm:text-sm font-extrabold transition shadow cursor-pointer">
+              <i class="fa-solid fa-print mr-1.5"></i>Print / PDF
+            </button>
           </div>
         </div>
 
@@ -114,7 +268,7 @@
       </div>
 
       <!-- Search Input -->
-      <div class="w-full md:w-80 relative">
+      <div class="w-full md:w-80 relative no-print">
         <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
         <input type="text" id="teamSearchInput"
                placeholder="பெயர், ஒன்றியம் அல்லது எண் தேடுக..."
@@ -123,8 +277,13 @@
       </div>
     </div>
 
+    <!-- Active Filter Indicator (Print Only) -->
+    <div id="printFilterSummary" class="hidden print-only text-xs font-bold text-slate-700 mb-2 font-tamil">
+      பிரிவு: அனைத்து ஒன்றியங்கள் / பேரூர்கள் (11 of 11)
+    </div>
+
     <!-- Union / Place Quick Filter Pills -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-8 no-print">
       <div class="flex flex-wrap items-center gap-2" id="unionFilterBar">
         <button type="button" data-filter="ALL" class="filter-pill bg-tvkRed text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
           All (11)
@@ -143,9 +302,19 @@
         </button>
       </div>
 
-      <span id="visibleCountBadge" class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">
-        Showing 11 of 11
-      </span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="visibleCountBadge" class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-full">
+          Showing 11 of 11
+        </span>
+        <a href="media-wing-detail-info.html" class="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-tvkRed border border-red-200 text-xs font-bold px-3.5 py-1.5 rounded-full transition font-tamil">
+          <i class="fa-solid fa-address-book"></i>
+          <span>ஒன்றிய / பேரூர் தொடர்புகள்</span>
+        </a>
+        <button type="button" onclick="printDirectory()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-tvkRed text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-print"></i>
+          <span>Print</span>
+        </button>
+      </div>
     </div>
 
     <!-- =========================================================
@@ -185,18 +354,18 @@
           <!-- Dual Phone Call & WhatsApp Buttons -->
           <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 shrink-0">
             <a href="tel:9442857300"
-               class="inline-flex items-center gap-2 bg-tvkGold hover:bg-yellow-300 text-tvkDark font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
+               class="print-phone-link inline-flex items-center gap-2 bg-tvkGold hover:bg-yellow-300 text-tvkDark font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
               <i class="fa-solid fa-phone"></i>
               <span>9442857300</span>
             </a>
             <a href="tel:7639674500"
-               class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
+               class="print-phone-link inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
               <i class="fa-solid fa-phone"></i>
               <span>7639674500</span>
             </a>
             <a href="https://wa.me/919442857300" target="_blank" rel="noopener noreferrer"
                aria-label="WhatsApp A.M. Ayyubkhan"
-               class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
+               class="print-hide-action inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
               <i class="fa-brands fa-whatsapp text-base"></i>
               <span>WhatsApp</span>
             </a>
@@ -238,12 +407,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">H. Riyasdeen Raja • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:9043446626" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:9043446626" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>9043446626</span>
           </a>
           <a href="https://wa.me/919043446626" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp H. Riyasdeen Raja"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -269,12 +438,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">V. Muniyandi • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:8778417789" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:8778417789" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>8778417789</span>
           </a>
           <a href="https://wa.me/918778417789" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp V. Muniyandi"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -300,12 +469,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">N. Vignesh • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:9698946294" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:9698946294" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>9698946294</span>
           </a>
           <a href="https://wa.me/919698946294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp N. Vignesh"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -331,12 +500,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">L. Karthik Bala • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:7010562211" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:7010562211" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>7010562211</span>
           </a>
           <a href="https://wa.me/917010562211" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp L. Karthik Bala"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -362,12 +531,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">S. Jaiganesh • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:8428056201" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:8428056201" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>8428056201</span>
           </a>
           <a href="https://wa.me/918428056201" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp S. Jaiganesh"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -393,12 +562,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">John Britto S • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:8925581308" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:8925581308" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>8925581308</span>
           </a>
           <a href="https://wa.me/918925581308" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp John Britto S"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -424,12 +593,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">T. Arun Pandi • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:8344557378" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:8344557378" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>8344557378</span>
           </a>
           <a href="https://wa.me/918344557378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp T. Arun Pandi"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -455,12 +624,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">S. Veeramanikandan • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:9564783205" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:9564783205" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>9564783205</span>
           </a>
           <a href="https://wa.me/919564783205" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp S. Veeramanikandan"
-             class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
+             class="print-hide-action inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
         </div>
@@ -486,12 +655,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">M. Mohamed Jasik • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:770883662" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:770883662" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>770883662</span>
           </a>
           <button type="button" onclick="copyPhoneNumber('770883662', this)" title="Copy Number"
-                  class="inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition">
+                  class="print-hide-action inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition">
             <i class="fa-regular fa-copy text-base"></i>
           </button>
         </div>
@@ -517,12 +686,12 @@
           <p class="text-xs font-semibold text-slate-500 mt-0.5">S. Vishwa Rahul • Joint Organizer</p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <a href="tel:824886876" class="flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+          <a href="tel:824886876" class="print-phone-link flex-1 inline-flex items-center justify-center gap-2 bg-tvkRed hover:bg-tvkCrimson text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
             <i class="fa-solid fa-phone"></i>
             <span>824886876</span>
           </a>
           <button type="button" onclick="copyPhoneNumber('824886876', this)" title="Copy Number"
-                  class="inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition">
+                  class="print-hide-action inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition">
             <i class="fa-regular fa-copy text-base"></i>
           </button>
         </div>
@@ -576,7 +745,7 @@
             </a>
             <a href="https://wa.me/919043446626" target="_blank" rel="noopener noreferrer"
                aria-label="WhatsApp H.Riyasdeen Raja"
-               class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+               class="print-hide-action inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
               <i class="fa-brands fa-whatsapp text-sm"></i>
               <span>WhatsApp</span>
             </a>
@@ -596,6 +765,10 @@
        JAVASCRIPT: FILTERING, SEARCH & COPY PHONE HELPER
        ========================================================= -->
   <script>
+    function printDirectory() {
+      window.print();
+    }
+
     // Copy phone number fallback using document.execCommand('copy') for iframe/mobile compatibility
     function copyPhoneNumber(number, btn) {
       const tempInput = document.createElement('input');
@@ -662,6 +835,12 @@
         }
 
         visibleCountBadge.textContent = `Showing ${visibleCount} of ${teamCards.length}`;
+        const printFilterSummary = document.getElementById('printFilterSummary');
+        if (printFilterSummary) {
+          const filterLabel = activeUnion === 'ALL' ? 'அனைத்து ஒன்றியங்கள் / பேரூர்கள்' : activeUnion;
+          const queryPart = query ? ` | தேடல்: "${searchInput.value.trim()}"` : '';
+          printFilterSummary.textContent = `பிரிவு: ${filterLabel}${queryPart} (${visibleCount} of ${teamCards.length})`;
+        }
         if (visibleCount === 0) {
           emptyTeamState.classList.remove('hidden');
         } else {
